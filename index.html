@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#493b32">
+  <title>JavaScript Assignments | My Learning Journal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+    :root {
+      --bg: #eae0d0;
+      --card: #f8f1e5;
+      --ink: #493b32;
+      --muted: #806f60;
+      --gold: #9b784d;
+      --border: #d6c4a9;
+      --shadow: 0 12px 30px rgba(73, 59, 50, .08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.55), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .page { width: min(1120px, 92%); margin: auto; padding: 48px 0 36px; }
+    header { text-align: center; padding: 36px 16px 42px; }
+    .eyebrow {
+      display: inline-block; color: var(--gold); font-size: .76rem;
+      font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.3rem, 6vw, 4.3rem);
+      line-height: 1.08; letter-spacing: -.035em;
+    }
+    .intro { max-width: 570px; margin: 16px auto 0; color: var(--muted); line-height: 1.7; }
+    .ornament { width: 76px; height: 2px; background: var(--gold); margin: 25px auto 0; }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; margin: 0 0 22px; flex-wrap: wrap;
+    }
+    .count { color: var(--muted); font-size: .92rem; }
+    .count strong { color: var(--ink); font-size: 1.15rem; }
+    .search-wrap { position: relative; width: min(100%, 320px); }
+    .search-wrap span { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--gold); }
+    input {
+      width: 100%; padding: 13px 16px 13px 42px; border: 1px solid var(--border);
+      border-radius: 999px; outline: none; background: rgba(248,241,229,.85);
+      color: var(--ink); font: inherit; transition: .25s;
+    }
+    input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(155,120,77,.13); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .assignment {
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      min-height: 190px; padding: 23px; border: 1px solid var(--border);
+      border-radius: 17px; background: var(--card); color: inherit;
+      text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .assignment::after {
+      content: ''; position: absolute; width: 115px; height: 115px; right: -40px; bottom: -48px;
+      border: 1px solid rgba(155,120,77,.23); border-radius: 50%;
+      box-shadow: 0 0 0 12px rgba(155,120,77,.045), 0 0 0 25px rgba(155,120,77,.035);
+      transition: transform .35s ease;
+    }
+    .assignment:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 34px rgba(73,59,50,.14); }
+    .assignment:hover::after { transform: scale(1.2); }
+    .topline { display: flex; justify-content: space-between; align-items: center; }
+    .number {
+      display: grid; place-items: center; width: 43px; height: 43px; border-radius: 50%;
+      background: #eee2cf; color: var(--gold); font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+    }
+    .arrow { color: var(--gold); font-size: 1.35rem; transition: transform .2s; }
+    .assignment:hover .arrow { transform: translate(3px, -3px); }
+    .assignment h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-top: 24px; }
+    .filename { margin-top: 7px; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+    .status {
+      grid-column: 1 / -1; padding: 30px; text-align: center; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: 14px; line-height: 1.7;
+    }
+    .status.error { color: #9b4339; }
+    footer { text-align: center; padding: 34px 10px 4px; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) {
+      .page { padding-top: 20px; }
+      header { padding: 30px 5px 32px; }
+      .toolbar { align-items: stretch; }
+      .search-wrap { width: 100%; }
+      .grid { grid-template-columns: 1fr; gap: 13px; }
+      .assignment { min-height: 165px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <span class="eyebrow">My coding journey</span>
+      <h1>JavaScript<br>Assignments</h1>
+      <p class="intro">A collection of my JavaScript practice work. Choose an assignment below to open it.</p>
+      <div class="ornament"></div>
+    </header>
+
+    <section aria-label="Assignment list">
+      <div class="toolbar">
+        <p class="count"><strong id="total">13</strong> assignments</p>
+        <label class="search-wrap">
+          <span>⌕</span>
+          <input id="search" type="search" placeholder="Search assignments..." aria-label="Search assignments">
+        </label>
+      </div>
+      <div class="grid" id="assignments">
+        <p class="status" id="status">Loading your assignments…</p>
+      </div>
+    </section>
+    <footer>Made with care · JavaScript learning journal</footer>
+  </main>
+
+  <script>
+    // The assignment files are stored in this folder in your GitHub repository.
+    const OWNER = "thisisyashvardhansharma-afk";
+    const REPOSITORY = "JavaScript-Assignments";
+    const BRANCH = "main";
+    const FOLDER = "Assignments";
+
+    const grid = document.getElementById("assignments");
+    const total = document.getElementById("total");
+    const search = document.getElementById("search");
+    let assignmentFiles = [];
+
+    function assignmentNumber(filename) {
+      const match = filename.match(/ass(?:ignment)?[\s_-]*(\d+)/i);
+      return match ? Number(match[1]) : 999;
+    }
+
+    function renderAssignments(filter = "") {
+      const filtered = assignmentFiles.filter(file =>
+        file.name.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      total.textContent = filtered.length;
+      grid.innerHTML = "";
+
+      if (!filtered.length) {
+        grid.innerHTML = '<p class="status">No matching assignments found.</p>';
+        return;
+      }
+
+      filtered.forEach(file => {
+        const number = assignmentNumber(file.name);
+        const card = document.createElement("a");
+        card.className = "assignment";
+        // Relative links work locally and on GitHub Pages.
+        card.href = `./${FOLDER}/${encodeURIComponent(file.name)}`;
+        card.innerHTML = `
+          <div class="topline">
+            <span class="number">${number === 999 ? "JS" : String(number).padStart(2, "0")}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <h2>${number === 999 ? "JavaScript Practice" : `Assignment ${number}`}</h2>
+          <p class="filename"></p>
+        `;
+        card.querySelector(".filename").textContent = file.name;
+        grid.appendChild(card);
+      });
+    }
+
+    async function loadAssignments() {
+      const api = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/contents/${FOLDER}?ref=${BRANCH}`;
+      try {
+        const response = await fetch(api, {
+          headers: { "Accept": "application/vnd.github+json" }
+        });
+        if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+        const files = await response.json();
+
+        assignmentFiles = files
+          .filter(file => file.type === "file" && /\.html?$/i.test(file.name))
+          .sort((a, b) => assignmentNumber(a.name) - assignmentNumber(b.name));
+
+        if (!assignmentFiles.length) {
+          throw new Error("No HTML assignment files were found in the Assignments folder.");
+        }
+
+        renderAssignments();
+      } catch (error) {
+        grid.innerHTML = "";
+        const message = document.createElement("p");
+        message.className = "status error";
+        message.textContent = "Could not load the assignment list. Check that the repository is public and the folder name is correct. " + error.message;
+        grid.appendChild(message);
+        total.textContent = "—";
+      }
+    }
+
+    search.addEventListener("input", event => renderAssignments(event.target.value));
+    loadAssignments();
+  </script>
+</body>
+</html>
